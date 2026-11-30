@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drishti Shrivastava</title>
+<meta name="description" content="Drishti Shrivastava: full-stack engineer working across web, AI and IoT. Final-year B.Tech IT (AI and Robotics), MITS Gwalior.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2713%27 fill=%27none%27 stroke=%27%2316181D%27 stroke-width=%273%27/%3E%3Cpath d=%27M16 3a13 13 0 0 1 13 13%27 fill=%27none%27 stroke=%27%23CC2A1F%27 stroke-width=%273%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%2316181D%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, a little playful; an optometrist's room with good taste.
+   IDEA: a Snellen eye chart and a camera lens. Drishti means sight; her signature project reads faces for people who can't.
+   PICTURE: the lens entrance; then sliding cards, each certificate sealed with the lens motif, each project with its own drawing.
+   COLOUR and TYPE: chart white and graphite ink, duochrome red as the one accent; Archivo, wide for display, normal for text.
+   LAYOUT: chart and lens first; then cards that slide to the screen edge, a timeline, a moving skills strip, an inverted contact panel. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#0F1115);--ink:light-dark(#16181D,#ECEDEF);--mute:light-dark(#585D67,#A4A9B2);
+--line:light-dark(#E4E6EA,#272B32);--soft:light-dark(#F3F4F6,#171A1F);--card:light-dark(#FFFFFF,#15181D);
+--red:light-dark(#CC2A1F,#FF6B5E);--green:light-dark(#1E7A47,#4CC385);--on-ink:light-dark(#FFFFFF,#0F1115);
+--shadow:0 1px 2px light-dark(rgba(22,24,29,.05),rgba(0,0,0,.3)),0 10px 30px light-dark(rgba(22,24,29,.07),rgba(0,0,0,.35));
+--pad:max(5vw,18px);--edge:calc(var(--pad) + max(0px, (100vw - 2 * var(--pad) - 1180px) / 2))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none !important}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Archivo",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,50px);line-height:1.05;font-stretch:112%}
+h3{font-size:21px;line-height:1.25}
+p{margin:0 0 14px}
+ul{margin:0;padding-left:20px}
+li{margin:4px 0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(56px,7vw,100px) var(--pad)}
+.band+.band{border-top:1px solid var(--line)}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.shead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:30px}
+.shead p{margin:0;color:var(--mute);max-width:46ch}
+
+/* hero */
+.hero{padding:clamp(28px,5vw,64px) var(--pad) clamp(40px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.chart{margin:0;font-stretch:118%;font-weight:600;text-align:center}
+.ln{display:block;margin:0;padding:clamp(6px,1vw,12px) 0;line-height:1.05}
+.ln .t{display:block}
+.l1{font-size:clamp(46px,8vw,108px);letter-spacing:.07em}
+.l2{font-size:clamp(25px,4.3vw,56px);letter-spacing:.07em}
+.l3{font-size:clamp(22px,2.9vw,35px)}
+.l4{font-size:clamp(19px,2.1vw,26px)}
+.l5{font-size:clamp(17px,1.6vw,20px);font-weight:500}
+.l6{font-size:16px;font-weight:500}
+.l7{font-size:14px;font-weight:500;color:var(--mute)}
+.l3,.l4,.l5,.l6,.l7{font-stretch:108%}
+.entry{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.lens{position:relative;width:min(330px,74vw);aspect-ratio:1}
+.lens svg.bezel{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ticks line{stroke:var(--ink);stroke-width:1.2;opacity:.55}
+.ticks line.k{opacity:1;stroke-width:1.6}
+.track-ring{fill:none;stroke:var(--line);stroke-width:5}
+#prog{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round;stroke-dasharray:879.65;stroke-dashoffset:879.65;transform:rotate(-90deg);transform-origin:160px 160px}
+.lens video,.lens .face{position:absolute;inset:11%;width:78%;height:78%;border-radius:50%}
+.lens video{object-fit:cover;transform:scaleX(-1);opacity:0;background:var(--soft)}
+.lens .face{background:var(--soft)}
+.face circle,.face path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.face .eye{fill:var(--ink);stroke:none}
+.mouth{transform-box:fill-box;transform-origin:center;transform:scaleY(.6)}
+.lens.on video{opacity:1}.lens.on .face{opacity:0}
+.lens.done video{opacity:.35}
+@media (prefers-reduced-motion:no-preference){
+ .lens:not(.on):not(.done) .mouth{animation:smile 5s ease-in-out infinite}
+ .lens:not(.on):not(.done) #prog{animation:fill 5s ease-in-out infinite}
+ .lens video,.lens .face{transition:opacity .4s}
+}
+@keyframes smile{0%,30%{transform:scaleY(.08)}48%,86%{transform:scaleY(1)}100%{transform:scaleY(.08)}}
+@keyframes fill{0%,34%{stroke-dashoffset:879.65}74%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:879.65}}
+.status{min-height:3.2em;margin:4px 0 0;font-size:19px;font-weight:500;max-width:30ch;text-wrap:balance}
+.read{min-height:1.4em;margin:-10px 0 0;font-size:14px;color:var(--mute)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:500;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{color:var(--ink);background:var(--soft)}
+.btn.primary{background:var(--ink);color:var(--on-ink)}
+.btn.primary:hover{background:var(--red);border-color:var(--red);color:#fff}
+.check{display:inline-flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;min-height:44px}
+.check input{width:18px;height:18px;accent-color:var(--red)}
+.fine{font-size:14px;color:var(--mute);margin:0}
+
+/* nav */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-block:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;padding:10px var(--pad)}
+.bar .me{font-weight:600;font-stretch:112%;text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;padding:8px 12px;border-radius:999px;text-decoration:none;font-size:15px;color:var(--mute);transition:background .2s,color .2s}
+.links a:hover{color:var(--ink)}
+.links a[aria-current=true]{color:var(--ink);background:var(--soft)}
+.bar .btn{min-height:40px;font-size:15px;padding:0 16px;flex:none}
+
+/* chips, tags */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tags li{margin:0;font-size:13px;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--mute)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.about h2{margin-bottom:24px}
+.lead{font-size:clamp(20px,2.1vw,25px);line-height:1.45;max-width:34ch}
+.glance{padding:26px;border-radius:26px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.glance ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:12px}
+.glance li{display:flex;gap:12px;align-items:flex-start;margin:0;font-weight:500}
+.glance li svg{flex:none;width:22px;height:22px;margin-top:2px;fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.glance li span{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.tile{padding:20px 20px 18px;border-radius:22px;background:var(--soft)}
+.tile b{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:600;font-stretch:118%;line-height:1;margin-bottom:10px}
+.tile span{display:block;font-size:15px;color:var(--mute);line-height:1.35}
+.tile.hot{background:var(--ink);color:var(--on-ink)}
+.tile.hot span{color:inherit;opacity:.72}
+
+/* skills strip */
+.toolkit{padding:clamp(40px,5vw,64px) 0;border-top:1px solid var(--line);overflow:hidden}
+.toolkit h2{font-size:clamp(26px,3vw,34px);padding:0 var(--pad);max-width:calc(1180px + 2 * var(--pad));margin:0 auto 22px}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee+.marquee{margin-top:12px}
+.mq{display:flex;gap:10px;width:max-content;list-style:none;margin:0;padding:0}
+.mq li{margin:0;flex:none;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:16px;white-space:nowrap}
+.mq li.a{border-color:var(--ink);background:var(--ink);color:var(--on-ink)}
+@media (prefers-reduced-motion:no-preference){
+ .mq{animation:mq 46s linear infinite}
+ .marquee.rev .mq{animation-direction:reverse;animation-duration:52s}
+ .marquee:hover .mq{animation-play-state:paused}
+}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq{flex-wrap:wrap;width:auto;padding:0 var(--pad)}.mq .dup{display:none}.marquee{mask-image:none;-webkit-mask-image:none}}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0 0 0 36px;position:relative}
+.timeline::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.tl{position:relative;margin:0 0 20px}
+.tl:last-child{margin-bottom:0}
+.tl::before{content:"";position:absolute;left:-31px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.tl.now::before{border-color:var(--red);background:var(--red);box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 18%,transparent)}
+.xcard{padding:clamp(20px,2.6vw,30px);border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 36px}
+.xhead{display:flex;gap:16px;align-items:flex-start}
+.mono{width:54px;height:54px;border-radius:16px;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-weight:600;font-stretch:118%;font-size:14px;flex:none;letter-spacing:.02em}
+.tl.now .mono{background:var(--red);color:#fff}
+.xhead h3{font-size:22px;font-stretch:106%}
+.org{color:var(--mute);margin:2px 0 10px;font-size:15.5px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.date{font-size:13.5px;font-weight:500;padding:5px 11px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.date.red{background:var(--red);color:#fff}
+.xbody p{margin-bottom:10px}
+.xbody ul{margin-bottom:14px;font-size:16px}
+
+/* sliders */
+.slider-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:background .2s,color .2s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.chip span{opacity:.6;margin-left:5px;font-weight:400}
+.arrows{display:flex;gap:8px;margin-left:auto}
+.arrow{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.arrow:hover:not(:disabled){background:var(--ink);color:var(--on-ink)}
+.arrow:disabled{opacity:.28;cursor:default}
+.arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--edge));padding:8px var(--edge) 30px;scroll-padding-inline:var(--edge);overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track>*{flex:none;scroll-snap-align:start}
+.track.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+@media (hover:hover) and (pointer:fine){.track{cursor:grab}}
+.progress{height:3px;background:var(--line);border-radius:2px;overflow:hidden;width:min(260px,50%)}
+.progress i{display:block;height:100%;width:0;background:var(--red);border-radius:2px;transition:width .25s}
+.empty{padding:30px;color:var(--mute)}
+
+/* project cards */
+.pcard{width:clamp(286px,38vw,470px);border-radius:26px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s}
+.pcard.wide{width:clamp(296px,52vw,640px)}
+.art{background:var(--soft);aspect-ratio:2/1;border-bottom:1px solid var(--line)}
+.pcard.wide .art{aspect-ratio:16/7}
+.art svg{display:block;width:100%;height:100%}
+.art .s{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.art .d{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:7 6}
+.art .r{fill:var(--red)}.art .k{fill:var(--ink)}.art .m{fill:var(--line)}
+.art .c{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.art .o{fill:none;stroke:var(--mute);stroke-width:1.2;opacity:.55}
+.pbody{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pbody h3{font-size:clamp(21px,2vw,26px);font-stretch:106%}
+.pbody p{margin:0}
+.pill{align-self:flex-start;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--red);color:#fff}
+.plinks{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.plinks a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;border:1.5px solid var(--ink);transition:background .2s,color .2s,border-color .2s}
+.plinks a.go{background:var(--ink);color:var(--on-ink)}
+.plinks a.go:hover{background:var(--red);border-color:var(--red);color:#fff}
+.plinks a.code:hover{color:var(--red);border-color:var(--red)}
+.track>[hidden]{display:none}
+@media (hover:hover){.pcard:hover,.cert:hover{transform:translateY(-5px)}}
+
+/* how it works */
+.steps{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps li{margin:0;padding:22px;border-radius:22px;background:var(--soft);counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--on-ink);font-size:17px;font-weight:600;margin-bottom:16px}
+.steps li:nth-child(3)::before{background:var(--red);color:#fff}
+.steps h3{font-size:19px;margin-bottom:8px}
+.steps p{font-size:15.5px;color:var(--mute);margin:0}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.notes>div{padding:22px;border-radius:22px;border:1px solid var(--line)}
+.notes h3{font-size:18px;margin-bottom:8px}
+.notes p{font-size:15.5px;margin:0}
+.engine{margin-top:24px;font-size:15px;color:var(--mute)}
+
+/* credentials */
+.award{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:clamp(22px,3vw,30px);border-radius:26px;background:var(--ink);color:var(--on-ink);margin-bottom:30px}
+.award .big{font-size:clamp(40px,6vw,68px);font-weight:600;font-stretch:118%;line-height:.95}
+.award h3{font-size:clamp(20px,2.2vw,26px);font-stretch:106%}
+.award p{margin:4px 0 0;opacity:.72}
+.award svg{margin-left:auto;width:84px;height:84px;flex:none}
+.award .ring{fill:none;stroke:currentColor;stroke-width:8;stroke-dasharray:1.6 4.2;opacity:.8}
+.award .core{fill:var(--red)}
+.cert{width:clamp(254px,24vw,292px);min-height:272px;display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .3s}
+.cert[hidden]{display:none}
+.cert-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.seal{width:62px;height:62px}
+.seal .ring{fill:none;stroke:var(--mute);stroke-width:7;stroke-dasharray:1.4 3.7}
+.seal .core{fill:var(--soft)}
+.seal .pupil{fill:var(--mute)}
+.cert.elite .seal .ring{stroke:var(--red)}
+.cert.elite .seal .pupil{fill:var(--red)}
+.badge{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.cert.elite .badge{background:var(--red);color:#fff}
+.cert h3{font-size:20px;line-height:1.22;font-stretch:104%}
+.issuer{color:var(--mute);font-size:15px;margin:0}
+.cdesc{font-size:14.5px;line-height:1.45;margin:0}
+.vdesc{margin:10px 0 0;max-width:70ch;font-size:15.5px}
+.cert.prize{width:clamp(270px,27vw,330px)}
+.cert-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.mini{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.mini.go{background:var(--ink);color:var(--on-ink)}
+.mini.go:hover{background:var(--red);border-color:var(--red);color:#fff}
+.mini:not(.go):hover{color:var(--red);border-color:var(--red)}
+.cert.prize .seal .ring{stroke:var(--ink)}.cert.prize .seal .pupil{fill:var(--ink)}
+.cert.prize .badge{background:var(--ink);color:var(--on-ink)}
+#viewer{width:min(1080px,calc(100% - 24px))}
+#viewer-img{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain;border-radius:14px;background:var(--soft)}
+.vfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.vnav{display:flex;align-items:center;gap:8px}
+.xbody .mini{margin-top:14px}
+.cert-foot{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+.ecard{padding:26px;border-radius:24px;background:var(--soft);display:flex;flex-direction:column;gap:6px}
+.ecard .yr{font-size:14px;font-weight:500;color:var(--mute)}
+.ecard h3{font-size:clamp(20px,2vw,24px);font-stretch:106%}
+.ecard .score{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.ecard .score span{padding:6px 12px;border-radius:999px;background:var(--card);font-weight:500;font-size:15px}
+.subh{font-size:clamp(24px,2.6vw,30px);font-stretch:108%;margin:48px 0 0}
+
+/* contact */
+.dark{background:var(--ink);color:var(--on-ink)}
+.dark a:hover{color:var(--red)}
+.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+.contact h2{margin-bottom:18px}
+.mail{font-size:clamp(19px,2.7vw,34px);font-weight:600;font-stretch:108%;overflow-wrap:break-word;margin:0 0 22px}
+.mail a{text-decoration:none}
+.dark .btn{border-color:var(--on-ink);color:var(--on-ink)}
+.dark .btn:hover{background:transparent;color:var(--red);border-color:var(--red)}
+.dark .btn.primary{background:var(--on-ink);color:var(--ink)}
+.dark .btn.primary:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.out{list-style:none;padding:0;margin:0}
+.out li{margin:0;border-top:1px solid color-mix(in srgb,var(--on-ink) 22%,transparent)}
+.out li:last-child{border-bottom:1px solid color-mix(in srgb,var(--on-ink) 22%,transparent)}
+.out a{display:flex;justify-content:space-between;gap:12px;padding:15px 0;text-decoration:none;font-weight:500}
+.out a span{opacity:.65;font-weight:400;overflow-wrap:anywhere;text-align:right}
+footer{padding:26px var(--pad) 36px;font-size:14px;color:color-mix(in srgb,var(--on-ink) 65%,transparent)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid color-mix(in srgb,var(--on-ink) 18%,transparent);padding-top:22px}
+
+/* 30-second view */
+dialog{width:min(760px,calc(100% - 28px));max-height:calc(100vh - 28px);border:0;border-radius:26px;padding:clamp(20px,4vw,36px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,12,16,.55);backdrop-filter:blur(3px)}
+.qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.qhead h2{margin:0;font-size:clamp(26px,3.4vw,34px)}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.qgrid>div{padding:18px;border-radius:18px;background:var(--soft)}
+.qgrid h3{font-size:15px;color:var(--mute);font-weight:500;margin-bottom:6px}
+.qgrid ul{padding-left:18px;font-size:15.5px}
+.qgrid p{font-size:15.5px;margin:0}
+.qfoot{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+@media (max-width:900px){
+ .hero .wrap,.about,.contact,.xcard{grid-template-columns:minmax(0,1fr)}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .notes,.edu{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+ body{font-size:16px}
+ .l6{font-size:15px}
+ .steps,.qgrid{grid-template-columns:minmax(0,1fr)}
+ .bar .me{display:none}
+ .links{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+ .tiles{gap:8px}.tile{padding:14px 12px;border-radius:18px}.tile b{font-size:26px}.tile span{font-size:13.5px}
+ .timeline{padding-left:26px}.timeline::before{left:6px}.tl::before{left:-26px;width:12px;height:12px}
+ .mono{width:46px;height:46px;border-radius:14px;font-size:13px}
+ .arrows{display:none}
+ .progress{width:100%}
+ .award svg{display:none}
+ #viewer .arrow{display:grid}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <div class="chart">
+   <h1 class="ln l1"><span class="t">DRISHTI</span></h1>
+   <p class="ln l2"><span class="t">SHRIVASTAVA</span></p>
+   <p class="ln l3"><span class="t">Full-stack engineer</span></p>
+   <p class="ln l4"><span class="t">Web, AI and IoT</span></p>
+   <p class="ln l5"><span class="t">Final-year B.Tech, MITS Gwalior</span></p>
+   <p class="ln l6"><span class="t">Open to software engineering roles</span></p>
+   <p class="ln l7"><span class="t">Drishti (दृष्टि) means sight.</span></p>
+  </div>
+  <div class="entry">
+   <div class="lens" id="lens">
+    <svg class="bezel" viewBox="0 0 320 320" aria-hidden="true">
+     <g class="ticks" id="ticks"></g>
+     <circle class="track-ring" cx="160" cy="160" r="140"/>
+     <circle id="prog" cx="160" cy="160" r="140"/>
+    </svg>
+    <svg class="face" viewBox="0 0 200 200" aria-hidden="true">
+     <circle class="eye" cx="76" cy="86" r="7"/>
+     <circle class="eye" cx="124" cy="86" r="7"/>
+     <path class="mouth" d="M66 124 Q100 152 134 124"/>
+    </svg>
+    <video id="cam" playsinline muted aria-label="Your camera, mirrored"></video>
+   </div>
+   <p class="status" id="status" role="status" aria-live="polite">Smile to enter. Your camera reads your expression and picks where you start.</p>
+   <p class="read" id="read" aria-hidden="true"></p>
+   <div class="actions">
+    <button class="btn primary" id="camBtn" type="button">Turn on camera</button>
+    <a class="btn" href="#about" id="skip">Skip to portfolio</a>
+   </div>
+   <label class="check"><input type="checkbox" id="speak"> Read the greeting aloud</label>
+   <p class="fine">Runs on your device. Nothing is recorded or uploaded.</p>
+  </div>
+ </div>
+</header>
+
+<nav class="bar" aria-label="Sections">
+ <div class="wrap">
+  <a class="me" href="#top">Drishti Shrivastava</a>
+  <div class="links" id="links">
+   <a href="#about">About</a><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#how">How it works</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
+  </div>
+  <button class="btn" type="button" data-quick>30-second view</button>
+ </div>
+</nav>
+
+<main>
+<section class="band" id="about" aria-labelledby="about-h">
+ <div class="wrap">
+  <div class="about">
+   <div>
+    <h2 id="about-h">About</h2>
+    <p class="lead">I build software that works with real people and real hardware: React interfaces, Python and Node.js backends, neural networks, and ESP32 boards on a desk.</p>
+    <p>I'm a final-year B.Tech student in Information Technology (Artificial Intelligence and Robotics) at Madhav Institute of Technology and Science, Gwalior. Most recently I was a Full Stack Engineer at Rugas Technologies in Bengaluru, working on a geriatric care platform. Before that I built a live IoT dashboard at CSIR–AMPRI and automation tools at BHEL.</p>
+    <p>The project I care about most reads facial expressions aloud for people with visual impairments. The camera at the top of this page grew out of it.</p>
+   </div>
+   <aside class="glance" aria-label="At a glance">
+    <ul>
+     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div>Based in Bhopal, India<span>Open to relocation and remote work</span></div></li>
+     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg><div>B.Tech IT (AI and Robotics)<span>MITS Gwalior, graduating 2027</span></div></li>
+     <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg><div>Most recently at Rugas Technologies<span>Full Stack Engineer, full-time internship, Bengaluru</span></div></li>
+     <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><div>Looking for software engineering roles<span>Full-stack, AI and IoT</span></div></li>
+    </ul>
+    <div class="actions" style="justify-content:flex-start">
+     <a class="btn primary" href="Drishti_Shrivastava_Resume.pdf">Download resume</a>
+     <button class="btn" type="button" data-quick>30-second view</button>
+    </div>
+   </aside>
+  </div>
+  <div class="tiles">
+   <div class="tile hot"><b>3</b><span>roles across industry and research</span></div>
+   <div class="tile"><b>4</b><span>NPTEL certificates with Elite distinction</span></div>
+   <div class="tile"><b>Top 10</b><span>at HackWave, a national hackathon</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="toolkit" aria-labelledby="tool-h">
+ <h2 id="tool-h">Toolkit</h2>
+ <div class="marquee"><ul class="mq" aria-label="Web and backend tools">
+  <li class="a">React</li><li>Redux Toolkit</li><li>Tailwind CSS</li><li>Three.js</li><li>JavaScript</li><li class="a">FastAPI</li><li>Node.js</li><li>Express.js</li><li>PostgreSQL</li><li>AWS Cognito</li><li>REST APIs</li><li>JWT</li><li>Git</li>
+ </ul></div>
+ <div class="marquee rev"><ul class="mq" aria-label="AI, IoT and language tools">
+  <li class="a">Python</li><li>C++</li><li>TensorFlow</li><li>Keras</li><li class="a">OpenCV</li><li>CNNs</li><li>Large language models</li><li>Gemini API</li><li class="a">ESP32</li><li>MQTT</li><li>WebSockets</li><li>Embedded systems</li><li>RPA</li>
+ </ul></div>
+</section>
+
+<section class="band" id="work" aria-labelledby="work-h">
+ <div class="wrap">
+  <div class="shead"><h2 id="work-h">Experience</h2><p>Three roles, from industrial automation to research hardware to a production health-care web app.</p></div>
+  <ol class="timeline">
+   <li class="tl now">
+    <article class="xcard">
+     <div class="xhead"><span class="mono" aria-hidden="true">RT</span><div><h3>Full Stack Engineer</h3><p class="org">Rugas Technologies, Bengaluru</p><div class="pills"><span class="date red">Sep–Oct 2026</span><span class="date">Full-time internship</span><span class="date">Rated 9/10</span></div></div></div>
+     <div class="xbody">
+      <p>Full-stack development of a geriatric care management web application.</p>
+      <ul>
+       <li>Built responsive frontend features with React, Redux Toolkit and Tailwind CSS.</li>
+       <li>Developed backend APIs with Python (FastAPI) and PostgreSQL.</li>
+       <li>Implemented patient onboarding and access management with AWS Cognito.</li>
+      </ul>
+      <ul class="tags" aria-label="Technologies"><li>React</li><li>Redux Toolkit</li><li>Tailwind CSS</li><li>FastAPI</li><li>PostgreSQL</li><li>AWS Cognito</li></ul>
+      <button class="mini go" type="button" data-view="rugas">View internship certificate</button>
+     </div>
+    </article>
+   </li>
+   <li class="tl">
+    <article class="xcard">
+     <div class="xhead"><span class="mono" aria-hidden="true">CSIR</span><div><h3>Research Intern</h3><p class="org">CSIR–AMPRI, Bhopal</p><div class="pills"><span class="date">Jun–Aug 2025</span></div></div></div>
+     <div class="xbody">
+      <p>Real-time sensing and actuation through a microcontroller-based system.</p>
+      <ul>
+       <li>Worked on a self-hosted IoT system on ESP32 microcontrollers, talking in real time over MQTT, HTTP and WebSocket.</li>
+       <li>Built a web dashboard for live monitoring and remote control of connected devices.</li>
+       <li>Integrated and calibrated multiple sensors for accurate readings and reliable automated control.</li>
+      </ul>
+      <ul class="tags" aria-label="Technologies"><li>ESP32</li><li>MQTT</li><li>WebSockets</li><li>IoT</li><li>Embedded systems</li></ul>
+      <button class="mini go" type="button" data-view="csir">View training certificate</button>
+     </div>
+    </article>
+   </li>
+   <li class="tl">
+    <article class="xcard">
+     <div class="xhead"><span class="mono" aria-hidden="true">BHEL</span><div><h3>Vocational Trainee</h3><p class="org">Bharat Heavy Electricals Limited, Bhopal</p><div class="pills"><span class="date">Jun–Jul 2024</span></div></div></div>
+     <div class="xbody">
+      <p>Vocational training focused on industrial automation.</p>
+      <ul>
+       <li>Wrote Python automation scripts for file handling, Excel processing, email and OCR-based data extraction.</li>
+       <li>Used robotic process automation and GUI automation tools to cut manual effort on repetitive tasks.</li>
+       <li>Gained exposure to sensing, actuator control and industrial process optimisation.</li>
+      </ul>
+      <ul class="tags" aria-label="Technologies"><li>Python</li><li>RPA</li><li>OCR</li><li>Process automation</li></ul>
+     </div>
+    </article>
+   </li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="projects" aria-labelledby="projects-h">
+ <div class="wrap">
+  <div class="shead"><h2 id="projects-h">Projects</h2><p>Six projects across AI, the web and hardware.</p></div>
+  <div class="slider" data-slider>
+   <div class="slider-bar">
+    <div class="filters" role="group" aria-label="Filter projects">
+     <button class="chip" type="button" data-filter="all" aria-pressed="true">All<span>6</span></button>
+     <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI<span>2</span></button>
+     <button class="chip" type="button" data-filter="web" aria-pressed="false">Web<span>4</span></button>
+     <button class="chip" type="button" data-filter="iot" aria-pressed="false">IoT<span>1</span></button>
+    </div>
+    <div class="arrows"><button class="arrow prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arrow next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+   </div>
+   <div class="track" tabindex="0" role="region" aria-label="Projects">
+    <article class="pcard wide" data-cat="ai">
+     <div class="art"><svg viewBox="0 0 560 245" aria-hidden="true">
+      <rect class="d" x="70" y="36" width="160" height="172" rx="12"/>
+      <circle class="s" cx="150" cy="122" r="68"/>
+      <circle class="k" cx="126" cy="108" r="6"/><circle class="k" cx="174" cy="108" r="6"/>
+      <path class="s" d="M116 140 Q150 172 184 140"/>
+      <g class="r"><circle cx="110" cy="92" r="3"/><circle cx="124" cy="87" r="3"/><circle cx="138" cy="90" r="3"/><circle cx="162" cy="90" r="3"/><circle cx="176" cy="87" r="3"/><circle cx="190" cy="92" r="3"/><circle cx="150" cy="116" r="3"/><circle cx="150" cy="128" r="3"/><circle cx="116" cy="140" r="3"/><circle cx="184" cy="140" r="3"/><circle cx="150" cy="157" r="3"/><circle cx="94" cy="140" r="3"/><circle cx="104" cy="168" r="3"/><circle cx="126" cy="186" r="3"/><circle cx="150" cy="192" r="3"/><circle cx="174" cy="186" r="3"/><circle cx="196" cy="168" r="3"/><circle cx="206" cy="140" r="3"/></g>
+      <path class="d" d="M244 122 H292"/>
+      <rect class="c" x="300" y="46" width="214" height="128" rx="16"/>
+      <rect class="m" x="322" y="72" width="170" height="12" rx="6"/><rect class="r" x="322" y="72" width="140" height="12" rx="6"/>
+      <rect class="m" x="322" y="102" width="170" height="12" rx="6"/><rect class="k" x="322" y="102" width="22" height="12" rx="6"/>
+      <rect class="m" x="322" y="132" width="170" height="12" rx="6"/><rect class="k" x="322" y="132" width="12" height="12" rx="6"/>
+      <path class="c" d="M330 186 h150 a14 14 0 0 1 14 14 v6 a14 14 0 0 1 -14 14 h-130 l-14 10 v-10 h-6 a14 14 0 0 1 -14 -14 v-6 a14 14 0 0 1 14 -14z"/>
+      <circle class="k" cx="380" cy="203" r="3.5"/><circle class="k" cx="394" cy="203" r="3.5"/><circle class="k" cx="408" cy="203" r="3.5"/>
+     </svg></div>
+     <div class="pbody">
+      <span class="pill">Powers this site's entrance</span>
+      <h3>Facial expression recognition for visually impaired users</h3>
+      <p>A camera watches faces in real time, a convolutional neural network classifies the expression, and the result is spoken aloud, so someone who can't see a face can still sense the mood of the room.</p>
+      <ul class="tags" aria-label="Technologies"><li>Python</li><li>OpenCV</li><li>TensorFlow / Keras</li><li>CNN</li><li>Text-to-speech</li></ul>
+      <div class="plinks"><a class="go" href="#top">Try it at the top of this page</a><a class="code" href="#how">How it works</a></div>
+     </div>
+    </article>
+    <article class="pcard" data-cat="ai web">
+     <div class="art"><svg viewBox="0 0 400 200" aria-hidden="true">
+      <rect class="c" x="42" y="26" width="112" height="148" rx="12"/>
+      <rect class="r" x="60" y="46" width="44" height="10" rx="5"/>
+      <rect class="m" x="60" y="68" width="76" height="8" rx="4"/><rect class="m" x="60" y="84" width="64" height="8" rx="4"/><rect class="m" x="60" y="100" width="72" height="8" rx="4"/><rect class="m" x="60" y="116" width="54" height="8" rx="4"/><rect class="m" x="60" y="132" width="70" height="8" rx="4"/>
+      <path class="s" d="M170 100 H202 M192 90 L204 100 L192 110"/>
+      <rect class="c" x="218" y="34" width="142" height="38" rx="12"/><circle class="r" cx="238" cy="53" r="7"/><rect class="m" x="254" y="49" width="88" height="8" rx="4"/>
+      <rect class="c" x="218" y="82" width="142" height="38" rx="12"/><circle class="r" cx="238" cy="101" r="7"/><rect class="m" x="254" y="97" width="72" height="8" rx="4"/>
+      <rect class="c" x="218" y="130" width="142" height="38" rx="12"/><circle class="k" cx="238" cy="149" r="7"/><rect class="m" x="254" y="145" width="80" height="8" rx="4"/>
+     </svg></div>
+     <div class="pbody">
+      <h3>AI interview preparation platform</h3>
+      <p>Upload a resume and a job description; get back tailored interview questions, a skill-gap report and an ATS-friendly resume as a PDF.</p>
+      <ul class="tags" aria-label="Technologies"><li>React</li><li>Node.js</li><li>Express</li><li>Gemini API</li><li>JWT</li><li>Puppeteer</li></ul>
+     </div>
+    </article>
+    <article class="pcard" data-cat="web">
+     <div class="art"><svg viewBox="0 0 400 200" aria-hidden="true">
+      <rect class="c" x="40" y="26" width="58" height="148" rx="12"/>
+      <circle class="r" cx="69" cy="48" r="7"/>
+      <rect class="m" x="56" y="70" width="28" height="7" rx="3.5"/><rect class="m" x="56" y="88" width="28" height="7" rx="3.5"/><rect class="m" x="56" y="106" width="28" height="7" rx="3.5"/><rect class="m" x="56" y="124" width="28" height="7" rx="3.5"/>
+      <rect class="c" x="110" y="26" width="118" height="42" rx="12"/><rect class="k" x="126" y="40" width="40" height="14" rx="4"/><rect class="m" x="176" y="44" width="36" height="7" rx="3.5"/>
+      <rect class="c" x="240" y="26" width="120" height="42" rx="12"/><rect class="r" x="256" y="40" width="40" height="14" rx="4"/><rect class="m" x="306" y="44" width="36" height="7" rx="3.5"/>
+      <rect class="c" x="110" y="80" width="250" height="94" rx="12"/>
+      <rect class="k" x="130" y="128" width="14" height="30" rx="3"/><rect class="k" x="152" y="112" width="14" height="46" rx="3"/><rect class="k" x="174" y="120" width="14" height="38" rx="3"/><rect class="k" x="196" y="100" width="14" height="58" rx="3"/>
+      <polyline class="s" points="232,146 260,128 284,134 310,108 340,114" style="stroke:var(--red)"/>
+     </svg></div>
+     <div class="pbody">
+      <h3>React admin dashboard</h3>
+      <p>An admin panel with charts, data tables and light and dark themes, laid out the way real internal tools are. Built from small, reusable React components.</p>
+      <ul class="tags" aria-label="Technologies"><li>React</li><li>Charts</li><li>Responsive UI</li></ul>
+      <div class="plinks"><a class="go" href="https://react-admin-dashboard-sand-omega.vercel.app/" target="_blank" rel="noopener">Live demo</a><a class="code" href="https://github.com/DrishtiSh/react-admin-dashboard" target="_blank" rel="noopener">Code</a></div>
+     </div>
+    </article>
+    <article class="pcard" data-cat="web">
+     <div class="art"><svg viewBox="0 0 400 200" aria-hidden="true">
+      <ellipse class="o" cx="200" cy="100" rx="56" ry="22"/><ellipse class="o" cx="200" cy="100" rx="102" ry="40"/><ellipse class="o" cx="200" cy="100" rx="152" ry="62"/>
+      <circle class="r" cx="200" cy="100" r="18"/>
+      <circle class="k" cx="148" cy="92" r="6"/>
+      <circle class="k" cx="290" cy="82" r="9"/>
+      <circle class="k" cx="108" cy="148" r="11"/><ellipse class="s" cx="108" cy="148" rx="20" ry="6" style="stroke-width:2"/>
+      <circle class="k" cx="346" cy="112" r="5"/>
+     </svg></div>
+     <div class="pbody">
+      <h3>3D solar system simulation</h3>
+      <p>Eight textured planets on realistic orbits with lighting, click-to-explore info panels, orbit controls, and pause and reset. Smooth on ordinary laptops.</p>
+      <ul class="tags" aria-label="Technologies"><li>Three.js</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+      <div class="plinks"><a class="go" href="https://3-d-solar-system-tawny.vercel.app/" target="_blank" rel="noopener">Live demo</a><a class="code" href="https://github.com/DrishtiSh/3D-SOLAR-SYSTEM" target="_blank" rel="noopener">Code</a></div>
+     </div>
+    </article>
+    <article class="pcard" data-cat="iot">
+     <div class="art"><svg viewBox="0 0 400 200" aria-hidden="true">
+      <rect class="k" x="52" y="74" width="96" height="62" rx="10"/>
+      <rect class="m" x="66" y="88" width="30" height="20" rx="3"/>
+      <circle class="r" cx="128" cy="92" r="5"/>
+      <path class="s" d="M64 136v14M80 136v14M96 136v14M112 136v14M128 136v14"/>
+      <path class="s" d="M162 86a26 26 0 0 1 0 38M176 74a44 44 0 0 1 0 62" style="stroke:var(--red)"/>
+      <rect class="c" x="222" y="34" width="140" height="132" rx="14"/>
+      <path class="s" d="M252 108a40 40 0 0 1 80 0" style="stroke:var(--line);stroke-width:8"/>
+      <path class="s" d="M252 108a40 40 0 0 1 56 -36" style="stroke:var(--red);stroke-width:8"/>
+      <rect class="m" x="246" y="128" width="50" height="22" rx="11"/><circle class="k" cx="285" cy="139" r="8"/>
+      <rect class="m" x="306" y="134" width="36" height="8" rx="4"/>
+     </svg></div>
+     <div class="pbody">
+      <h3>IoT live dashboard</h3>
+      <p>ESP32 boards stream sensor readings over MQTT, HTTP and WebSockets into a self-hosted dashboard, and commands flow back to control devices remotely. Built during my research internship at CSIR–AMPRI.</p>
+      <ul class="tags" aria-label="Technologies"><li>ESP32</li><li>MQTT</li><li>WebSockets</li><li>Sensors</li></ul>
+      <div class="plinks"><a class="code" href="#work">Read about the internship</a></div>
+     </div>
+    </article>
+    <article class="pcard" data-cat="web">
+     <div class="art"><svg viewBox="0 0 400 200" aria-hidden="true">
+      <path class="r" d="M200 100 L200 30 A70 70 0 0 0 130 100 Z"/>
+      <path class="k" d="M200 100 L270 100 A70 70 0 0 0 200 30 Z" style="opacity:.85"/>
+      <path class="m" d="M200 100 L200 170 A70 70 0 0 0 270 100 Z"/>
+      <path class="m" d="M200 100 L130 100 A70 70 0 0 0 200 170 Z" style="opacity:.6"/>
+      <path d="M200 26V174M126 100H274" style="stroke:var(--soft);stroke-width:10"/>
+      <circle cx="200" cy="100" r="24" style="fill:var(--soft)"/>
+      <circle class="c" cx="200" cy="100" r="17"/>
+     </svg></div>
+     <div class="pbody">
+      <h3>Simon game</h3>
+      <p>The classic memory game: four panels flash a sequence that grows by one each round, and you repeat it until you miss. Sounds, levels and a game-over screen in plain JavaScript.</p>
+      <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>jQuery</li><li>HTML</li><li>CSS</li></ul>
+      <div class="plinks"><a class="go" href="https://simon-game-kappa-bay.vercel.app/" target="_blank" rel="noopener">Play it</a><a class="code" href="https://github.com/DrishtiSh/SimonGame" target="_blank" rel="noopener">Code</a></div>
+     </div>
+    </article>
+   </div>
+   <div class="progress" aria-hidden="true"><i></i></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="how-h">
+ <div class="wrap">
+  <div class="shead"><h2 id="how-h">How the entrance works</h2><p>Everything happens in your browser, in four steps.</p></div>
+  <ol class="steps">
+   <li><h3>Camera</h3><p>When you choose Turn on camera, your browser streams webcam video to this page. It never leaves your device.</p></li>
+   <li><h3>Find the face</h3><p>MediaPipe Face Landmarker locates 478 points on your face about ten times a second.</p></li>
+   <li><h3>Read the expression</h3><p>My own ResNet-style CNN (1.3 million parameters, 2.6 MB in TensorFlow.js) scores a 48×48 grayscale crop of your face across seven expressions. If it can't load, MediaPipe's blendshape scores are used instead.</p></li>
+   <li><h3>Decide</h3><p>Scores are averaged over about a second. Holding a smile fills the ring; any other expression picks a different starting point after a few seconds.</p></li>
+  </ol>
+  <div class="notes">
+   <div><h3>Privacy</h3><p>The camera stays off until you ask for it and turns off as soon as your expression is read. Frames are processed in memory, never stored or sent.</p></div>
+   <div><h3>Accessibility</h3><p>The original project was built for people with visual impairments, so this one is too: the greeting is announced to screen readers and can be read aloud, and the site works fully without a camera.</p></div>
+   <div><h3>Known limits</h3><p>Expression models struggle in dim light, at sharp angles and with some glasses, and public datasets don't represent every face equally. That's why the camera only changes where you start.</p></div>
+  </div>
+  <p class="engine" id="engine">Try the camera at the top of the page, and this line will show which classifier ran on your visit.</p>
+ </div>
+</section>
+
+<section class="band" id="credentials" aria-labelledby="cred-h">
+ <div class="wrap">
+  <div class="shead"><h2 id="cred-h">Credentials</h2><p>13 courses and 2 awards. Open any certificate, or verify it on the issuer's site.</p></div>
+  <div class="award">
+   <div class="big">Top 10</div>
+   <div><h3>HackWave national-level hackathon</h3><p>Chameli Devi Group of Institutions, Indore, 2024</p></div>
+   <svg viewBox="0 0 84 84" aria-hidden="true"><circle class="ring" cx="42" cy="42" r="36"/><circle class="core" cx="42" cy="42" r="14"/></svg>
+  </div>
+  <div class="slider" data-slider>
+   <div class="slider-bar">
+    <div class="filters" role="group" aria-label="Filter certificates">
+     <button class="chip" type="button" data-filter="all" aria-pressed="true">All<span>15</span></button>
+     <button class="chip" type="button" data-filter="elite" aria-pressed="false">Elite<span>4</span></button>
+     <button class="chip" type="button" data-filter="nptel" aria-pressed="false">NPTEL<span>7</span></button>
+     <button class="chip" type="button" data-filter="swayam" aria-pressed="false">SWAYAM<span>2</span></button>
+     <button class="chip" type="button" data-filter="award" aria-pressed="false">Awards<span>2</span></button>
+     <button class="chip" type="button" data-filter="other" aria-pressed="false">Bootcamps<span>4</span></button>
+    </div>
+    <div class="arrows"><button class="arrow prev" type="button" aria-label="Previous certificates"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arrow next" type="button" aria-label="Next certificates"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+   </div>
+   <div class="track" id="certs" tabindex="0" role="region" aria-label="Certificates"></div>
+   <div class="progress" aria-hidden="true"><i></i></div>
+  </div>
+
+  <h3 class="subh">Education</h3>
+  <div class="edu">
+   <article class="ecard"><span class="yr">2023–2027</span><h3>B.Tech, Information Technology (Artificial Intelligence and Robotics)</h3><p class="mute" style="margin:0">Madhav Institute of Technology and Science, Gwalior</p><div class="score"><span>CGPA 7.76</span><span>Final year</span></div></article>
+   <article class="ecard"><span class="yr">2021–2023</span><h3>Higher Secondary (ISC) and Secondary (ICSE)</h3><p class="mute" style="margin:0">The Sanskaar Valley School, Bhopal</p><div class="score"><span>Class XII: 95.75%</span><span>Class X: 96.6%</span></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="contact" aria-labelledby="contact-h">
+ <div class="wrap contact">
+  <div>
+   <h2 id="contact-h">Let's work together</h2>
+   <p class="mail"><a href="mailto:drishtishrivastava2627@gmail.com">drishtishrivastava2627@<wbr>gmail.com</a></p>
+   <div class="actions" style="justify-content:flex-start">
+    <button class="btn primary" type="button" id="copy">Copy email</button>
+    <a class="btn" href="Drishti_Shrivastava_Resume.pdf">Download resume</a>
+   </div>
+  </div>
+  <ul class="out">
+   <li><a href="https://www.linkedin.com/in/drishti-shrivastava/">LinkedIn <span>in/drishti-shrivastava</span></a></li>
+   <li><a href="https://github.com/DrishtiSh">GitHub <span>DrishtiSh</span></a></li>
+   <li><a href="#top" data-quick>30-second view <span>Everything on one screen</span></a></li>
+  </ul>
+ </div>
+</section>
+</main>
+<footer class="dark"><div class="wrap"><span>© 2026 Drishti Shrivastava</span><span>Drishti (दृष्टि) means sight.</span></div></footer>
+
+<dialog id="viewer" aria-labelledby="viewer-h">
+ <div class="qhead">
+  <div><h2 id="viewer-h">Certificate</h2><p class="mute" id="viewer-by" style="margin:4px 0 0"></p><p id="viewer-desc" class="vdesc" hidden></p></div>
+  <button class="btn" type="button" id="vclose">Close</button>
+ </div>
+ <img id="viewer-img" alt="" decoding="async">
+ <div class="vfoot">
+  <a class="btn primary" id="viewer-verify" href="#" target="_blank" rel="noopener">Verify on NPTEL</a>
+  <div class="vnav"><span class="small mute" id="viewer-count"></span><button class="arrow" type="button" id="vprev" aria-label="Previous certificate"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arrow" type="button" id="vnext" aria-label="Next certificate"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ </div>
+</dialog>
+
+<dialog id="quick" aria-labelledby="quick-h">
+ <div class="qhead">
+  <div><h2 id="quick-h">Drishti Shrivastava</h2><p class="mute" style="margin:4px 0 0">Full-stack engineer, web, AI and IoT. Final-year B.Tech IT (AI and Robotics), MITS Gwalior, 2027.</p></div>
+  <button class="btn" type="button" id="qclose">Close</button>
+ </div>
+ <div class="qgrid">
+  <div><h3>Experience</h3><ul>
+   <li>Full Stack Engineer intern, Rugas Technologies (2026, rated 9/10): React, FastAPI, PostgreSQL, AWS Cognito</li>
+   <li>Research Intern, CSIR–AMPRI (2025): ESP32 IoT system and live dashboard</li>
+   <li>Vocational Trainee, BHEL (2024): Python and RPA automation</li></ul></div>
+  <div><h3>Projects</h3><ul>
+   <li>Facial expression recognition that speaks results aloud for visually impaired users</li>
+   <li>AI interview preparation platform on the Gemini API</li>
+   <li>Interactive 3D solar system in Three.js</li></ul></div>
+  <div><h3>Stack</h3><p>React, Redux Toolkit, Tailwind CSS, Python, FastAPI, Node.js, PostgreSQL, AWS Cognito, C++, TensorFlow, OpenCV, MQTT, ESP32, Git</p></div>
+  <div><h3>Credentials</h3><ul>
+   <li>NPTEL Elite: Deep Learning (IIT Ropar), Large Language Models, Internet of Things, Fundamentals of AI</li>
+   <li>Top 10, HackWave national hackathon; Gold level, Accenture iAspire</li></ul></div>
+ </div>
+ <div class="qfoot">
+  <a class="btn primary" href="Drishti_Shrivastava_Resume.pdf">Download resume</a>
+  <a class="btn" href="https://www.linkedin.com/in/drishti-shrivastava/">LinkedIn</a>
+  <a class="btn" href="mailto:drishtishrivastava2627@gmail.com">Email</a>
+ </div>
+ <p class="small mute" style="margin:16px 0 0">drishtishrivastava2627@gmail.com</p>
+</dialog>
+
+<script>
+{
+const NP = 'https://nptel.ac.in/noc/E_Certificate/';
+const CERTS = [
+  { t: 'Deep Learning', by: 'NPTEL, IIT Ropar', when: 'Jul–Oct 2025', meta: '12 weeks', cat: 'elite nptel', kind: 'elite', img: 'deep-learning', verify: NP + 'NPTEL25CS106S35320023010475635' },
+  { t: 'Introduction to Large Language Models', by: 'NPTEL, IIT Madras', when: 'Jan–Apr 2026', meta: '12 weeks', cat: 'elite nptel', kind: 'elite', img: 'llms', verify: NP + 'NOC26CS88S25570074804240753' },
+  { t: 'Introduction to Internet of Things', by: 'NPTEL, IIT Kharagpur', when: 'Jul–Oct 2024', meta: '12 weeks', cat: 'elite nptel', kind: 'elite', img: 'iot', verify: NP + 'NPTEL24CS115S75390000103856962' },
+  { t: 'Fundamentals of Artificial Intelligence', by: 'NPTEL, IIT Guwahati', when: 'Jul–Oct 2024', meta: '12 weeks', cat: 'elite nptel', kind: 'elite', img: 'fundamentals-ai', verify: NP + 'NPTEL24GE47S35390001703856962' },
+  { t: 'Gold level, Go for Gold contest', by: 'Accenture iAspire', when: 'Dec 2025', meta: '', cat: 'award', kind: 'prize', badge: 'Gold', img: 'iaspire-gold', desc: 'Unlocked the Gold level in Accenture\u2019s Go for Gold contest on iAspire, a programme run by Accenture\u2019s Advanced Technology Centers in India to challenge and develop emerging talent.' },
+  { t: 'OneAquaHealth IEEE Global Hackathon', by: 'IEEE, for the project StreamSense', when: '2026', meta: '', cat: 'award', kind: 'prize', badge: 'Participant', img: 'ieee-hackathon' },
+  { t: 'Machine Learning Using Python Programming', by: 'SWAYAM, Banaras Hindu University', when: 'Jan–Apr 2025', meta: '12 weeks', cat: 'swayam', img: 'ml-python', verify: 'https://onlinecourses.swayam2.ac.in/ini25_cs02/certificate?q=ykeSH2R2MbYxa54qekj3wxT3LRiRgNohSwTSnHmQpTmsgfYLAUDDyoVbV7E4cdfH' },
+  { t: 'Data Structures', by: 'SWAYAM, Anna University', when: 'May 2025', meta: '4 credits', cat: 'swayam', img: 'data-structures', verify: 'https://onlinecourses.swayam2.ac.in/cec25_ma15/certificate?q=6ctmDv1bHQ1zmoCFBGTNCRX3Q3coZ8G3zwEdCPOBJ4Ya6gwf0JZg68Gt3SqM9Fp1' },
+  { t: 'C Programming and Assembly Language', by: 'NPTEL, IIT Madras', when: 'Aug–Sep 2024', meta: '4 weeks', cat: 'nptel', img: 'c-assembly', verify: NP + 'NPTEL24CS128S55390001203856962' },
+  { t: 'Programming with Generative AI', by: 'NPTEL, IISc Bangalore', when: 'Aug–Oct 2026', meta: '8 weeks', cat: 'nptel', img: 'genai', verify: 'https://nptel.ac.in/verify/NOC-P8DC-X9B0-ZMYP9' },
+  { t: 'Responsible and Safe AI Systems', by: 'NPTEL, IIIT Hyderabad', when: 'Jul–Oct 2026', meta: '12 weeks', cat: 'nptel', img: 'responsible-ai', verify: 'https://nptel.ac.in/verify/NOC-CYGB-TMKC-TV7F3' },
+  { t: 'OpenCV Bootcamp', by: 'OpenCV University, certificate of excellence', when: 'Jan 2026', meta: 'Grade 100%', cat: 'other', badge: '100%', img: 'opencv' },
+  { t: 'The C++20 Masterclass: From Fundamentals to Advanced', by: 'Udemy, Daniel Gakwaya', when: 'Nov 2024', meta: '115 hours', cat: 'other', img: 'udemy-cpp20', verify: 'https://ude.my/UC-3e4e784a-56fd-4476-9020-e2249d9b379c' },
+  { t: 'The Web Developer Bootcamp 2024', by: 'Udemy, Colt Steele', when: 'Nov 2024', meta: '74 hours', cat: 'other', img: 'udemy-webdev-colt', verify: 'https://ude.my/UC-39e15b35-605d-4604-a799-19810f0ca352' },
+  { t: 'The Complete 2024 Web Development Bootcamp', by: 'Udemy, Dr. Angela Yu', when: 'Nov 2024', meta: '61.5 hours', cat: 'other', img: 'udemy-webdev-angela', verify: 'https://ude.my/UC-3ecf6309-734a-4609-8b5e-4dfee7ac371d' }
+];
+const DOCS = {
+  rugas: { t: 'Certificate of Internship', by: 'Rugas Technologies, Bengaluru, Sep–Oct 2026', img: 'rugas' },
+  csir: { t: 'CSIR Integrated Skill Initiative Programme', by: 'CSIR–AMPRI, Bhopal, Jun–Aug 2025', img: 'csir-ampri' }
+};
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const seal = '<svg class="seal" viewBox="0 0 64 64" aria-hidden="true"><circle class="ring" cx="32" cy="32" r="27"/><circle class="core" cx="32" cy="32" r="19"/><circle class="pupil" cx="32" cy="32" r="7"/></svg>';
+const certTrack = document.getElementById('certs');
+const host = u => u.includes('swayam') ? 'Verify on SWAYAM' : u.includes('ude.my') ? 'Verify on Udemy' : 'Verify on NPTEL';
+certTrack.innerHTML = CERTS.map((c, i) => `<article class="cert${c.kind ? ' ' + c.kind : ''}" data-cat="${esc(c.cat)}">
+  <div class="cert-top">${seal}<span class="badge">${esc(c.badge || (c.kind === 'elite' ? 'Elite' : 'Completed'))}</span></div>
+  <h3>${esc(c.t)}</h3><p class="issuer">${esc(c.by)}</p>
+  ${c.desc ? `<p class="cdesc">${esc(c.desc)}</p>` : ''}
+  ${c.img ? `<div class="cert-act"><button class="mini go" type="button" data-view="c${i}">View certificate</button>${c.verify ? `<a class="mini" href="${esc(c.verify)}" target="_blank" rel="noopener">Verify</a>` : ''}</div>` : ''}
+  <div class="cert-foot"><span>${esc(c.when)}</span><span>${esc(c.meta)}</span></div></article>`).join('');
+
+const viewer = document.getElementById('viewer'), vImg = document.getElementById('viewer-img'), vT = document.getElementById('viewer-h'), vBy = document.getElementById('viewer-by'), vVer = document.getElementById('viewer-verify'), vCount = document.getElementById('viewer-count'), vDesc = document.getElementById('viewer-desc');
+const GALLERY = [...CERTS.map((c, i) => c.img ? { key: 'c' + i, ...c } : null).filter(Boolean), ...Object.entries(DOCS).map(([k, d]) => ({ key: k, ...d }))];
+let vAt = 0;
+const show = i => {
+  vAt = (i + GALLERY.length) % GALLERY.length;
+  const g = GALLERY[vAt];
+  vImg.src = 'certificates/' + g.img + '.jpg';
+  vImg.alt = 'Certificate: ' + g.t + ', ' + g.by;
+  vT.textContent = g.t; vBy.textContent = g.by + (g.when && g.when !== 'Completed' ? ', ' + g.when : '');
+  vDesc.textContent = g.desc || ''; vDesc.hidden = !g.desc;
+  if (g.verify) { vVer.hidden = false; vVer.href = g.verify; vVer.textContent = host(g.verify); } else vVer.hidden = true;
+  vCount.textContent = (vAt + 1) + ' of ' + GALLERY.length;
+};
+const openView = key => {
+  const i = GALLERY.findIndex(g => g.key === key); if (i < 0) return;
+  show(i);
+  if (typeof viewer.showModal === 'function') { if (!viewer.open) viewer.showModal(); } else window.open(vImg.src);
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) { e.preventDefault(); openView(b.dataset.view); } });
+document.getElementById('vclose').addEventListener('click', () => viewer.close());
+document.getElementById('vprev').addEventListener('click', () => show(vAt - 1));
+document.getElementById('vnext').addEventListener('click', () => show(vAt + 1));
+viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+viewer.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(vAt + 1); if (e.key === 'ArrowLeft') show(vAt - 1); });
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+for (const sl of document.querySelectorAll('[data-slider]')) {
+  const track = sl.querySelector('.track'), prev = sl.querySelector('.prev'), next = sl.querySelector('.next'), bar = sl.querySelector('.progress i');
+  const visible = () => [...track.children].filter(c => !c.hidden);
+  const update = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    if (prev) prev.disabled = track.scrollLeft <= 4;
+    if (next) next.disabled = track.scrollLeft >= max - 4;
+    if (bar) bar.style.width = (max <= 0 ? 100 : Math.max(8, Math.min(100, (track.scrollLeft + track.clientWidth) / track.scrollWidth * 100))) + '%';
+  };
+  const go = dir => {
+    const cards = visible(); if (!cards.length) return;
+    const step = cards[0].getBoundingClientRect().width + 18;
+    const n = Math.max(1, Math.floor(track.clientWidth * 0.8 / step));
+    track.scrollBy({ left: dir * step * n, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  if (prev) prev.addEventListener('click', () => go(-1));
+  if (next) next.addEventListener('click', () => go(1));
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  });
+  track.addEventListener('scroll', update, { passive: true });
+  new ResizeObserver(update).observe(track);
+  let down = false, moved = false, sx = 0, sl0 = 0;
+  track.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    down = true; moved = false; sx = e.clientX; sl0 = track.scrollLeft;
+  });
+  window.addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - sx;
+    if (!moved && Math.abs(dx) > 6) { moved = true; track.classList.add('drag'); }
+    if (moved) track.scrollLeft = sl0 - dx;
+  });
+  window.addEventListener('pointerup', () => {
+    if (!down) return;
+    down = false;
+    if (moved) {
+      const left = track.scrollLeft;
+      track.classList.remove('drag');
+      track.scrollLeft = left;
+      setTimeout(() => { moved = false; }, 0);
+    }
+  });
+  track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+  track.addEventListener('dragstart', e => e.preventDefault());
+  for (const f of sl.querySelectorAll('[data-filter]')) {
+    f.addEventListener('click', () => {
+      const v = f.dataset.filter;
+      for (const o of sl.querySelectorAll('[data-filter]')) o.setAttribute('aria-pressed', String(o === f));
+      for (const c of track.children) c.hidden = v !== 'all' && !c.dataset.cat.split(' ').includes(v);
+      track.scrollTo({ left: 0 });
+      update();
+    });
+  }
+  update();
+}
+
+for (const ul of document.querySelectorAll('.mq')) {
+  for (const li of [...ul.children]) {
+    const d = li.cloneNode(true);
+    d.classList.add('dup'); d.setAttribute('aria-hidden', 'true');
+    ul.append(d);
+  }
+}
+
+const navLinks = [...document.querySelectorAll('#links a')];
+const io = new IntersectionObserver(entries => {
+  for (const en of entries) {
+    if (!en.isIntersecting) continue;
+    for (const a of navLinks) a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + en.target.id));
+  }
+}, { rootMargin: '-45% 0px -50% 0px' });
+for (const a of navLinks) { const s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); }
+}
+</script>
+<script type="module">
+{
+/* Settings. To use your own CNN, put the TensorFlow.js export in /model (see README). */
+const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35';
+const FACE_MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+const TFJS = 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js';
+const CNN = { url: 'model/model.json', size: 48, grayscale: true, scale: 1 / 255,
+  labels: ['angry', 'disgust', 'fear', 'happy', 'neutral', 'sad', 'surprise'] };
+const KEYS = ['happy', 'neutral', 'surprise', 'sad', 'angry', 'fear', 'disgust'];
+const NAMES = { happy: 'a smile', neutral: 'neutral', surprise: 'surprised', sad: 'sad', angry: 'frowning', fear: 'tense', disgust: 'unimpressed' };
+const GROUP = { happy: 'happy', surprise: 'surprise', neutral: 'neutral', sad: 'low', angry: 'low', fear: 'low', disgust: 'low' };
+const OUT = {
+  happy:    { line: 'That smile opened the door. Welcome in.', go: '#about', cta: 'Enter the portfolio' },
+  surprise: { line: 'Surprised? Wait till you see the projects.', go: '#projects', cta: 'See the projects' },
+  neutral:  { line: "Straight face. Let's get straight to the work.", go: '#work', cta: 'See my experience' },
+  low:      { line: "Long day? Here's the 30-second version.", go: 'quick', cta: 'Open the 30-second view' }
+};
+const C = 879.65;
+
+const $ = s => document.querySelector(s);
+const lens = $('#lens'), video = $('#cam'), prog = $('#prog'), statusEl = $('#status'), readEl = $('#read');
+const camBtn = $('#camBtn'), speakBox = $('#speak'), engineEl = $('#engine'), quick = $('#quick');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let inFrame = true; try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
+
+let ticks = '';
+for (let i = 0; i < 72; i++) {
+  const a = i * 5 * Math.PI / 180, k = i % 6 === 0, r1 = k ? 147 : 151, r2 = 158;
+  const p = r => [(160 + r * Math.sin(a)).toFixed(1), (160 - r * Math.cos(a)).toFixed(1)];
+  const [x1, y1] = p(r1), [x2, y2] = p(r2);
+  ticks += `<line${k ? ' class="k"' : ''} x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+}
+$('#ticks').innerHTML = ticks;
+
+try { speakBox.checked = localStorage.getItem('speak') === '1'; } catch (e) {}
+speakBox.addEventListener('change', () => { try { localStorage.setItem('speak', speakBox.checked ? '1' : '0'); } catch (e) {} });
+
+let state = 'idle', engine = null, raf = 0, last = 0, seen = 0, miss = 0, progress = 0, outcome = null, timer = 0, lastLabel = '';
+let ema = {};
+
+const say = t => { statusEl.textContent = t; };
+const setRing = () => { prog.style.strokeDashoffset = (C * (1 - progress)).toFixed(1); };
+const speak = t => {
+  if (!speakBox.checked || !('speechSynthesis' in window)) return;
+  try { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(t)); } catch (e) {}
+};
+
+function stopStream() {
+  cancelAnimationFrame(raf);
+  const s = video.srcObject;
+  if (s) s.getTracks().forEach(t => t.stop());
+  video.srcObject = null;
+  lens.classList.remove('on');
+}
+
+function toIdle(msg) {
+  stopStream();
+  state = 'idle'; progress = 0;
+  lens.classList.remove('done');
+  prog.style.strokeDashoffset = '';
+  readEl.textContent = '';
+  camBtn.textContent = 'Turn on camera';
+  if (msg) say(msg);
+}
+
+function cameraMsg(e) {
+  if (inFrame) return "The camera can't open inside this preview. It works on the live site; for now, skip to the portfolio.";
+  const n = e && e.name;
+  if (n === 'NotAllowedError' || n === 'SecurityError') return 'Camera access was blocked. Allow it in your browser’s site settings, or skip to the portfolio.';
+  if (n === 'NotFoundError' || n === 'OverconstrainedError') return 'No camera was found on this device. Skip to the portfolio to continue.';
+  if (n === 'NotReadableError') return 'Another app is using the camera. Close it and try again, or skip to the portfolio.';
+  return "The camera couldn't start. Try again, or skip to the portfolio.";
+}
+
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    if (window.tf) return res();
+    const s = document.createElement('script');
+    s.src = src; s.onload = res; s.onerror = rej;
+    document.head.append(s);
+  });
+}
+
+async function loadEngine() {
+  if (engine) return engine;
+  const v = await import(MP + '/vision_bundle.mjs');
+  const files = await v.FilesetResolver.forVisionTasks(MP + '/wasm');
+  const opts = d => ({ baseOptions: { modelAssetPath: FACE_MODEL, delegate: d }, runningMode: 'VIDEO', numFaces: 1, outputFaceBlendshapes: true });
+  let lm;
+  try { lm = await v.FaceLandmarker.createFromOptions(files, opts('GPU')); }
+  catch (e) { lm = await v.FaceLandmarker.createFromOptions(files, opts('CPU')); }
+  let cnn = null;
+  try {
+    const r = await fetch(CNN.url, { method: 'HEAD', cache: 'no-store' });
+    if (r.ok) {
+      await loadScript(TFJS);
+      try { cnn = await window.tf.loadLayersModel(CNN.url); }
+      catch (e) { cnn = await window.tf.loadGraphModel(CNN.url); }
+    }
+  } catch (e) { cnn = null; }
+  engine = { lm, cnn, crop: document.createElement('canvas') };
+  engine.crop.width = engine.crop.height = CNN.size;
+  engineEl.textContent = cnn
+    ? 'On your visit, expressions were read by my own CNN running in TensorFlow.js.'
+    : "On your visit, expressions were read from MediaPipe's facial blendshape scores, because the CNN model file wasn't available.";
+  return engine;
+}
+
+function blendProbs(cats) {
+  const m = {};
+  for (const c of cats) m[c.categoryName] = c.score;
+  const s = n => m[n] || 0;
+  const avg = (a, b) => (s(a) + s(b)) / 2;
+  const p = {
+    happy: avg('mouthSmileLeft', 'mouthSmileRight'),
+    surprise: Math.min(1, s('jawOpen') * 0.6 + s('browInnerUp') * 0.45 + avg('eyeWideLeft', 'eyeWideRight') * 0.6),
+    sad: Math.min(1, avg('mouthFrownLeft', 'mouthFrownRight') * 1.3 + s('browInnerUp') * 0.15),
+    angry: Math.min(1, avg('browDownLeft', 'browDownRight') * 1.1 + avg('noseSneerLeft', 'noseSneerRight') * 0.4),
+    fear: 0, disgust: 0
+  };
+  p.neutral = Math.max(0.08, 1 - Math.max(p.happy, p.surprise, p.sad, p.angry) * 1.5);
+  return norm(p);
+}
+
+function cnnProbs(face) {
+  const tf = window.tf, w = video.videoWidth, h = video.videoHeight;
+  let x0 = 1, y0 = 1, x1 = 0, y1 = 0;
+  for (const pt of face) { if (pt.x < x0) x0 = pt.x; if (pt.y < y0) y0 = pt.y; if (pt.x > x1) x1 = pt.x; if (pt.y > y1) y1 = pt.y; }
+  const cx = (x0 + x1) / 2 * w, cy = (y0 + y1) / 2 * h;
+  let side = Math.max((x1 - x0) * w, (y1 - y0) * h) * 1.15;
+  side = Math.min(side, w, h);
+  const sx = Math.min(Math.max(0, cx - side / 2), w - side), sy = Math.min(Math.max(0, cy - side / 2), h - side);
+  const ctx = engine.crop.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(video, sx, sy, side, side, 0, 0, CNN.size, CNN.size);
+  const out = tf.tidy(() => {
+    let t = tf.browser.fromPixels(engine.crop, 3).toFloat();
+    if (CNN.grayscale) t = t.mul(tf.tensor1d([0.299, 0.587, 0.114])).sum(-1).expandDims(-1);
+    t = t.mul(CNN.scale).expandDims(0);
+    const y = engine.cnn.predict(t);
+    return Array.from((Array.isArray(y) ? y[0] : y).dataSync());
+  });
+  const p = {};
+  CNN.labels.forEach((l, i) => { p[l] = out[i] || 0; });
+  return norm(p);
+}
+
+function norm(p) {
+  let sum = 0;
+  for (const k of KEYS) sum += Math.max(0, p[k] || 0);
+  const q = {};
+  for (const k of KEYS) q[k] = sum ? Math.max(0, p[k] || 0) / sum : 0;
+  return q;
+}
+
+function top(o, skip) {
+  let best = 'neutral', v = -1;
+  for (const k of KEYS) if (k !== skip && o[k] > v) { v = o[k]; best = k; }
+  return best;
+}
+
+function tick(now) {
+  if (state !== 'reading') return;
+  raf = requestAnimationFrame(tick);
+  if (now - last < 80 || video.readyState < 2) return;
+  last = now;
+  let res;
+  try { res = engine.lm.detectForVideo(video, now); } catch (e) { return; }
+  const face = res && res.faceLandmarks && res.faceLandmarks[0];
+  if (!face) {
+    miss++;
+    if (miss === 20) { say('Move into the frame and face the camera.'); readEl.textContent = ''; }
+    progress = Math.max(0, progress - 0.03); setRing();
+    return;
+  }
+  if (miss >= 20) say('Smile to enter.');
+  miss = 0;
+  if (!seen) seen = now;
+  let p;
+  try { p = engine.cnn ? cnnProbs(face) : blendProbs((res.faceBlendshapes[0] || { categories: [] }).categories); }
+  catch (e) { engine.cnn = null; return; }
+  for (const k of KEYS) ema[k] = (ema[k] || 0) * 0.75 + p[k] * 0.25;
+  progress = ema.happy > 0.45 ? Math.min(1, progress + 0.07) : Math.max(0, progress - 0.035);
+  setRing();
+  const label = top(ema);
+  if (label !== lastLabel) { readEl.textContent = 'Reading: ' + NAMES[label]; lastLabel = label; }
+  if (progress >= 1) return finish('happy');
+  if (now - seen > 6500) finish(GROUP[top(ema, 'happy')]);
+}
+
+function finish(kind) {
+  state = 'done'; outcome = kind;
+  stopStream();
+  lens.classList.add('done');
+  if (kind === 'happy') { progress = 1; setRing(); }
+  readEl.textContent = 'Camera off.';
+  const o = OUT[kind];
+  say(o.line); speak(o.line);
+  camBtn.textContent = o.cta;
+  clearTimeout(timer);
+  timer = setTimeout(() => go(kind), 2800);
+}
+
+function go(kind) {
+  clearTimeout(timer);
+  if (state !== 'done') return;
+  const o = OUT[kind];
+  toIdle('Smile to enter. Your camera reads your expression and picks where you start.');
+  camBtn.textContent = 'Try the camera again';
+  if (o.go === 'quick') openQuick();
+  else document.querySelector(o.go).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+}
+
+async function start() {
+  if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    say(inFrame ? cameraMsg() : "This page can't open the camera. Open the site over HTTPS, or skip to the portfolio.");
+    return;
+  }
+  state = 'starting'; camBtn.textContent = 'Stop camera'; say('Starting the camera…');
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
+  } catch (e) { toIdle(cameraMsg(e)); return; }
+  if (state !== 'starting') { stream.getTracks().forEach(t => t.stop()); return; }
+  video.srcObject = stream;
+  try { await video.play(); } catch (e) {}
+  lens.classList.add('on');
+  say(engine ? 'Smile to enter.' : 'Loading the face model…');
+  try { await loadEngine(); }
+  catch (e) { toIdle("The face model couldn't load. Check your connection, or skip to the portfolio."); return; }
+  if (state !== 'starting') return;
+  state = 'reading'; ema = {}; progress = 0; seen = 0; miss = 0; last = 0; lastLabel = '';
+  setRing();
+  say('Smile to enter.');
+  raf = requestAnimationFrame(tick);
+}
+
+camBtn.addEventListener('click', () => {
+  if (state === 'done') return go(outcome);
+  if (state === 'starting' || state === 'reading') return toIdle('Camera off. Turn it on again whenever you like.');
+  start();
+});
+
+function openQuick() {
+  if (typeof quick.showModal === 'function') { if (!quick.open) quick.showModal(); }
+  else location.hash = '#about';
+}
+document.querySelectorAll('[data-quick], [data-quick-link]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); openQuick(); }));
+$('#qclose').addEventListener('click', () => quick.close());
+quick.addEventListener('click', e => { if (e.target === quick) quick.close(); });
+
+const copyBtn = $('#copy');
+copyBtn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('drishtishrivastava2627@gmail.com'); copyBtn.textContent = 'Email copied'; }
+  catch (e) { copyBtn.textContent = 'Select the address above to copy'; }
+  setTimeout(() => { copyBtn.textContent = 'Copy email'; }, 2400);
+});
+}
+</script>
+</body>
+</html>
